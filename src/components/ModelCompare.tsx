@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
@@ -17,14 +17,37 @@ const options: { value: Mode; label: string }[] = [
   { value: "home", label: "HomeForce" },
 ]
 
+const AUTOPLAY_MS = 3500
+
 export default function ModelCompare() {
   const [mode, setMode] = useState<Mode>("home")
+  // Auto-play flips the comparison until the visitor takes over; hover or focus only pauses it.
+  const [stopped, setStopped] = useState(false)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (stopped || paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const id = setInterval(() => {
+      if (!document.hidden) setMode((m) => (m === "home" ? "office" : "home"))
+    }, AUTOPLAY_MS)
+    return () => clearInterval(id)
+  }, [stopped, paused])
+
+  const stop = () => setStopped(true)
   const home = mode === "home"
   const dot = home ? "bg-blue shadow-[0_0_0_5px_rgba(0,125,255,.15)]" : "bg-[#5F6B7D] shadow-[0_0_0_5px_rgba(95,107,125,.15)]"
   const move = "transition-[left,background-color,box-shadow] duration-700 ease-out-expo"
 
   return (
-    <div className="rise flex min-w-0 flex-[1_1_440px] flex-col rounded-3xl border border-line bg-white px-5 pt-5 pb-5 text-navy shadow-[0_24px_48px_rgba(0,37,81,.10)] [animation-delay:.15s] sm:px-7 sm:pt-7">
+    <div
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+      onPointerDown={stop}
+      onKeyDown={stop}
+      className="rise flex min-w-0 flex-[1_1_440px] flex-col rounded-3xl border border-line bg-white px-5 pt-5 pb-5 text-navy shadow-[0_24px_48px_rgba(0,37,81,.10)] [animation-delay:.15s] sm:px-7 sm:pt-7"
+    >
       <ToggleGroup
         type="single"
         value={mode}
@@ -73,7 +96,7 @@ export default function ModelCompare() {
         )
       })}
 
-      <div aria-live="polite" className="flex flex-wrap gap-x-5 gap-y-1.5 pt-1 text-[13px] font-medium text-ink-3">
+      <div aria-live={stopped ? "polite" : "off"} className="flex flex-wrap gap-x-5 gap-y-1.5 pt-1 text-[13px] font-medium text-ink-3">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden="true" className={cn("size-3 rounded-full transition-colors duration-500", home ? "bg-blue" : "bg-[#5F6B7D]")} />
           {home ? "HomeForce" : "Brick-and-mortar"}
