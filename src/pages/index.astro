@@ -1,0 +1,330 @@
+---
+import "@/styles/global.css"
+import {
+  Activity, ArrowDown, CircleCheckBig, Globe, Headphones, Heart, Repeat, Shuffle,
+  SlidersVertical, Smile, TrendingDown, TrendingUp, Users, Zap,
+} from "lucide-react"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import ModelCompare from "@/components/ModelCompare"
+import DeliveryModels from "@/components/DeliveryModels"
+import MobileNav from "@/components/MobileNav"
+
+// shortcut: no sales destination supplied yet, so CTAs scroll to the contact band; swap for the real form/URL.
+const SALES_HREF = "#contact"
+
+const nav = [
+  { href: "#proof", label: "KPI Highlights" },
+  { href: "#models", label: "Why it matters" },
+  { href: "#why", label: "Why HomeForce works" },
+  { href: "#operating", label: "Operating Model" },
+]
+
+const benefits = [
+  { icon: Users, text: "Access to a broader and more diverse talent pool" },
+  { icon: TrendingUp, text: "Scale teams quickly to meet seasonal or surge demands" },
+  { icon: CircleCheckBig, text: "Deliver the same quality and performance as Brick-and-mortar operations" },
+  { icon: Repeat, text: "Reduce attrition and absenteeism" },
+  { icon: Smile, text: "Improve customer satisfaction and brand loyalty" },
+  { icon: Heart, text: "Increase employee engagement and well-being" },
+]
+
+type Bars = { kind: "bars"; rows: { label: string; value: string; width: number; lead?: boolean }[] }
+type Steps = { kind: "steps"; steps: string[] }
+const kpis: { icon: typeof Users; label: string; stat: string; body: string; viz: Bars | Steps }[] = [
+  {
+    icon: Smile, label: "Employee satisfaction", stat: "50%", body: "50% higher eNPS in WFH vs. brick-and-mortar",
+    viz: { kind: "bars", rows: [{ label: "WFH", value: "1.5×", width: 100, lead: true }, { label: "Brick-and-mortar", value: "1×", width: 67 }] },
+  },
+  {
+    icon: Heart, label: "Engagement", stat: "41%", body: "41% engagement rate for WFH vs. 30% in-office",
+    viz: { kind: "bars", rows: [{ label: "WFH", value: "41%", width: 82, lead: true }, { label: "In-office", value: "30%", width: 60 }] },
+  },
+  {
+    icon: Zap, label: "Ramp time", stat: "72 hours", body: "72 hours to hire, train, and deploy associates (Credit bureau client)",
+    viz: { kind: "steps", steps: ["Hire", "Train", "Deploy"] },
+  },
+  {
+    icon: Users, label: "Absenteeism", stat: "8%", body: "8% in WFH vs. 16% in brick-and-mortar (Insurance client)",
+    viz: { kind: "bars", rows: [{ label: "WFH", value: "8%", width: 40, lead: true }, { label: "Brick-and-mortar", value: "16%", width: 80 }] },
+  },
+  {
+    icon: TrendingUp, label: "NPS/CSAT", stat: "96%", body: "96% NPS improvement (Luxury retail); CSAT doubled in Healthcare & Telecom",
+    viz: { kind: "bars", rows: [{ label: "After", value: "+96%", width: 100, lead: true }, { label: "Before", value: "", width: 51 }] },
+  },
+  {
+    icon: TrendingDown, label: "ROI view", stat: "3 years", body: "Reduced infrastructure, onboarding, and training costs deliver fast payback over 3 years.",
+    viz: { kind: "steps", steps: ["Year 1", "Year 2", "Year 3"] },
+  },
+]
+
+const awards = [
+  "Everest Peak Matrix 2027 Category Leader",
+  "Stevie Awards 2025 Gold Winner",
+  "Stevie Awards 2025 Bronze Winner",
+]
+
+const reasons = [
+  { icon: Users, title: "Broaden the hiring pool", body: "Local talent is limited, so HomeForce enables hiring anywhere, including military spouses, retirees, and students" },
+  { icon: Repeat, title: "Improve talent access and retention", body: "High attrition makes it hard to keep teams, and HomeForce reduces it by 63%" },
+  { icon: TrendingDown, title: "Reduce costs with increased operational flexibility", body: "Rising costs and employee expectations require more flexibility, and HomeForce delivers both while cutting costs" },
+  { icon: Headphones, title: "Maintain or improve service levels", body: "Customer expectations are higher, and HomeForce improves FCR and QA by up to 100%" },
+  { icon: SlidersVertical, title: "Flexibility as a business imperative", body: "Flexible models drive results, with 85% of companies reporting productivity gains and 90% of employees saying flexibility boosts morale" },
+  { icon: Zap, title: "Surge & seasonal support", body: "Demand is unpredictable, and HomeForce enables 72-hour ramp-ups and response within 48 hours" },
+]
+
+const operating = [
+  { icon: Shuffle, color: "bg-blue", rule: "border-blue", title: "Hybrid vs. Fully Remote", body: "Both models supported. TTEC enables seamless transitions between home and physical centers via a Hub-and-Spoke model." },
+  { icon: Globe, color: "bg-flame", rule: "border-flame", title: "Geographic Scope & Rollout", body: "Operations in 12+ countries with centralized onboarding and deployment tools." },
+  { icon: Activity, color: "bg-navy", rule: "border-navy", title: "Oversight & Management", body: "Daily performance reviews, coaching, and real-time dashboards ensure full visibility and consistency with brick-and-mortar performance" },
+]
+
+const choose = [
+  "Access talent anywhere",
+  "Scale quickly to meet changing demand",
+  "Improve retention and employee engagement",
+  "Deliver consistent, high-quality customer experiences",
+  "Strengthen operational resilience",
+  "Support business growth with flexible operations",
+]
+
+const title = "TTEC HomeForce: remote customer experience at global scale"
+const description = "TTEC’s HomeForce model combines proven talent, secure technology, and AI-enabled operations to deliver high-quality support at global scale."
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F9F7F5" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a href="#main" class="sr-only z-50 rounded-full bg-navy px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Skip to content</a>
+
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/92 backdrop-blur-md">
+      <div class="wrap flex items-center gap-4 py-3 lg:gap-7 lg:py-3.5">
+        <a href="#top" aria-label="TTEC HomeForce, back to top" class="flex shrink-0 items-center gap-3 text-navy no-underline sm:gap-3.5">
+          <img src="/ttec-logo.svg" alt="" width="75" height="36" class="block h-8 w-auto sm:h-9" />
+          <span class="border-l border-line pl-3 font-display text-[17px] font-semibold sm:pl-3.5 sm:text-lg">HomeForce</span>
+        </a>
+        <nav aria-label="Page sections" class="ml-auto hidden gap-6 text-[15px] font-medium whitespace-nowrap xl:flex">
+          {nav.map((l) => (
+            <a href={l.href} class="border-b-2 border-transparent py-1 text-navy no-underline transition-colors hover:border-blue">{l.label}</a>
+          ))}
+        </nav>
+        <a href={SALES_HREF} class={cn(buttonVariants({ variant: "brand", size: "pill" }), "ml-auto hidden sm:inline-flex xl:ml-0")}>Contact our sales team</a>
+        <div class="ml-auto sm:ml-0 xl:hidden">
+          <MobileNav client:media="(max-width: 1279px)" links={nav} contactHref={SALES_HREF} />
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="top">
+        <div class="wrap flex flex-wrap items-center gap-12 py-14 sm:py-20 lg:gap-16 lg:py-[88px]">
+          <div class="rise flex min-w-0 flex-[1_1_520px] flex-col items-start gap-6 sm:gap-7">
+            <h1 class="m-0 font-display text-[clamp(40px,5.6vw,82px)] leading-[.98] font-bold tracking-[-0.03em]">
+              Deliver exceptional customer experiences from <span class="text-blue">anywhere</span>
+            </h1>
+            <p class="m-0 max-w-[34em] text-lg text-ink-2 sm:text-xl">{description}</p>
+            <a href="#proof" class={buttonVariants({ variant: "brand", size: "pill-lg" })}>Explore HomeForce <ArrowDown strokeWidth={2.5} aria-hidden="true" /></a>
+          </div>
+          <ModelCompare client:load />
+        </div>
+      </section>
+
+      <section class="border-t border-line">
+        <div class="wrap flex flex-wrap items-start gap-x-16 gap-y-12 py-16 sm:py-20 lg:py-[88px]">
+          <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-9">
+            <p class="m-0 font-display text-[clamp(20px,2vw,27px)] leading-[1.32] font-medium tracking-[-0.01em]">
+              TTEC’s remote work service (HOMEFORCE) helps brands deliver great customer service from anywhere. Our remote teams combine expert talent, secure technology, and AI-enhanced tools to support customers across channels with reliable performance.
+            </p>
+            <div class="flex flex-col gap-3.5">
+              <p class="m-0 text-[15px] font-semibold">TTEC HomeForce is preferred by industry-leading brands:</p>
+              <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(110px,100%),1fr))] gap-3 p-0">
+                {Array.from({ length: 5 }, () => (
+                  <li data-picture-slot="contain" class="flex h-14 items-center justify-center rounded-lg border border-line bg-sand text-[13px] text-[#4A5E78]">Client logo</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div class="flex min-w-0 flex-[1.15_1_480px] flex-col gap-3.5">
+            <h2 class="m-0 font-display text-sm font-semibold tracking-[.08em] text-blue-ink uppercase">Key benefits</h2>
+            <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-3 p-0">
+              {benefits.map(({ icon: Icon, text }) => (
+                <li class="lift why flex items-center gap-3.5 rounded-[18px] border border-line bg-white px-[18px] py-4 leading-[1.3] font-semibold">
+                  <span class="ico flex size-11 flex-none items-center justify-center rounded-full bg-blue-wash text-blue-ink transition-colors">
+                    <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span>{text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="proof" class="bg-navy text-white" aria-labelledby="proof-h">
+        <div class="wrap flex flex-col gap-10 py-16 sm:py-20 lg:py-24">
+          <div class="flex flex-col gap-3.5">
+            <h2 id="proof-h" class="h-section max-w-[14em]">Deliver better CX with greater flexibility</h2>
+            <p class="m-0 font-display text-sm font-semibold tracking-[.08em] text-teal uppercase">KPI Highlights</p>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <article class="lift flex min-w-0 flex-[2_1_420px] flex-wrap items-center gap-x-8 gap-y-6 rounded-3xl border border-blue-ink bg-blue-ink p-6 sm:p-8">
+              <div class="flex min-w-0 flex-[1_1_240px] flex-col gap-3.5">
+                <h3 class="m-0 flex items-center gap-2.5 font-display text-[13px] font-semibold tracking-[.08em] uppercase">
+                  <Repeat size={18} strokeWidth={2} aria-hidden="true" />Retention
+                </h3>
+                <p class="m-0 font-display text-[clamp(80px,9vw,136px)] leading-[.88] font-bold tracking-[-0.04em]">63%</p>
+                <p class="m-0 text-lg leading-[1.3] font-bold sm:text-xl">Up to 63% drop in attrition (Retail)</p>
+              </div>
+              <svg aria-hidden="true" viewBox="0 0 88 88" class="size-32 flex-none sm:size-44">
+                <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10" />
+                <circle cx="44" cy="44" r="36" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="142.5 226.19" transform="rotate(-90 44 44)" />
+              </svg>
+            </article>
+            {kpis.map(({ icon: Icon, label, stat, body, viz }) => (
+              <article class="lift flex min-w-0 flex-[1_1_260px] flex-col rounded-3xl border border-navy-line bg-navy-2 p-6 sm:p-[26px]">
+                <h3 class="m-0 flex items-center gap-2.5 font-display text-[13px] font-semibold tracking-[.08em] text-mist uppercase">
+                  <Icon size={18} strokeWidth={2} class="text-teal" aria-hidden="true" />{label}
+                </h3>
+                <p class="m-0 mt-5 font-display text-[48px] leading-none font-bold tracking-[-0.03em] sm:mt-[22px] sm:text-[56px]">{stat}</p>
+                <p class="m-0 mt-3 text-[15px] leading-[1.45] text-mist-2">{body}</p>
+                <div class="min-h-6 flex-1"></div>
+                <div aria-hidden="true" class="border-t border-white/14 pt-[18px]">
+                  {viz.kind === "bars" ? (
+                    <div class="flex flex-col gap-3">
+                      {viz.rows.map((r) => (
+                        <div class="flex flex-col gap-1.5">
+                          <div class:list={["flex justify-between gap-2.5 text-[13px] font-semibold", r.lead ? "text-white" : "text-mist"]}>
+                            <span>{r.label}</span><span class="tabular-nums">{r.value}</span>
+                          </div>
+                          <div class="h-1.5 rounded-[3px] bg-white/14">
+                            <div class:list={["h-1.5 rounded-[3px]", r.lead ? "bg-teal" : "bg-steel"]} style={`width:${r.width}%`}></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div class="flex flex-col gap-2.5">
+                      <div class="relative h-3">
+                        <span class="absolute inset-x-0 top-[5px] h-0.5 bg-teal"></span>
+                        <div class="relative flex justify-between">
+                          {viz.steps.map(() => <span class="size-3 rounded-full bg-teal shadow-[0_0_0_4px_#0B3468]"></span>)}
+                        </div>
+                      </div>
+                      <div class="grid grid-cols-3 text-[13px] font-semibold text-mist">
+                        {viz.steps.map((s, i) => <span class:list={[i === 0 ? "text-left" : i === 1 ? "text-center" : "text-right"]}>{s}</span>)}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="awards-h">
+        <div class="wrap flex flex-wrap items-center gap-x-14 gap-y-10 py-16 sm:py-20">
+          <h2 id="awards-h" class="m-0 flex-[1_1_300px] font-display text-[clamp(28px,3vw,42px)] leading-[1.05] font-bold tracking-[-0.02em]">Award-winning HomeForce innovation</h2>
+          <ul class="m-0 grid min-w-0 flex-[2_1_560px] list-none grid-cols-[repeat(auto-fit,minmax(min(170px,100%),1fr))] gap-4 p-0 sm:gap-5">
+            {awards.map((a) => (
+              <li class="lift flex flex-col items-center gap-3.5 rounded-[20px] border border-line bg-white p-[22px] text-center">
+                <div data-picture-slot="contain" class="flex size-[120px] items-center justify-center rounded-full bg-sand text-[13px] text-[#4A5E78]">Award seal</div>
+                <p class="m-0 text-base leading-[1.3] font-semibold">{a}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section id="models" class="bg-sand" aria-labelledby="models-h">
+        <div class="wrap flex flex-col gap-10 py-16 sm:py-20 lg:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-x-14 gap-y-5">
+            <h2 id="models-h" class="h-section min-w-0 flex-[1_1_380px]">From fixed to flexible: Why it matters</h2>
+            <p class="m-0 min-w-0 flex-[1_1_380px] text-lg text-ink-2 sm:text-[19px]">To stay competitive, companies need flexible delivery models that can scale quickly, adapt to workforce expectations, and maintain consistent service quality.</p>
+          </div>
+          <DeliveryModels client:visible />
+        </div>
+      </section>
+
+      <section id="why" aria-labelledby="why-h">
+        <div class="wrap flex flex-col gap-10 py-16 sm:py-20 lg:py-24">
+          <h2 id="why-h" class="h-section">Why HomeForce works today</h2>
+          <div class="grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-4">
+            {reasons.map(({ icon: Icon, title, body }) => (
+              <article class="lift why flex flex-col gap-3.5 rounded-[20px] border border-line bg-white p-6 sm:p-[26px]">
+                <span class="ico flex size-[52px] flex-none items-center justify-center rounded-full bg-blue-wash text-blue-ink transition-colors">
+                  <Icon size={23} strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <h3 class="m-0 font-display text-[22px] leading-[1.15] font-bold">{title}</h3>
+                <p class="m-0 text-ink-2">{body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="operating" class="border-t border-line" aria-labelledby="operating-h">
+        <div class="wrap flex flex-col gap-11 py-16 sm:py-20 lg:py-24">
+          <div class="flex flex-wrap items-end justify-between gap-x-14 gap-y-5">
+            <h2 id="operating-h" class="h-section min-w-0 flex-[1_1_380px]">Defining the HomeForce Operating Model</h2>
+            <p class="m-0 flex-[0_1_340px] text-lg text-ink-2 sm:text-[19px]">We provide several options that suit your CX needs:</p>
+          </div>
+          <ol class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-x-5 gap-y-10 p-0">
+            {operating.map(({ icon: Icon, color, rule, title, body }, i) => (
+              <li class:list={["flex flex-col gap-3.5 border-t-4 pt-6", rule]}>
+                <div class="flex items-center justify-between">
+                  <span class:list={["flex size-[60px] flex-none items-center justify-center rounded-full text-white", color]}>
+                    <Icon size={27} strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <span aria-hidden="true" class="font-display text-lg font-bold text-ink-3">{i + 1}</span>
+                </div>
+                <h3 class="m-0 font-display text-2xl leading-[1.15] font-bold">{title}</h3>
+                <p class="m-0 text-ink-2">{body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="border-t border-line bg-sand" aria-labelledby="choose-h">
+        <div class="wrap flex flex-wrap items-start gap-x-14 gap-y-9 py-16 sm:py-20 lg:py-[88px]">
+          <h2 id="choose-h" class="h-section min-w-0 flex-[1_1_320px]">Why leading brands choose HomeForce</h2>
+          <ul class="m-0 grid min-w-0 flex-[1.6_1_520px] list-none grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-10 p-0">
+            {choose.map((c) => (
+              <li class="flex items-center gap-3.5 border-t border-line-3 py-[18px] text-lg font-semibold sm:text-[19px]">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#007DFF" class="flex-none"><path d="M2 11 12 2l10 9v11H2z" /></svg>
+                <span>{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="bg-navy text-white">
+      <div class="wrap flex flex-col items-center gap-7 py-20 text-center sm:py-28">
+        <h2 class="m-0 max-w-[14em] font-display text-[clamp(36px,5vw,76px)] leading-none font-bold tracking-[-0.03em]">Break free from the limits of traditional contact centers</h2>
+        <p class="m-0 text-xl font-medium text-mist-2 sm:text-2xl">Deliver high-performance CX from anywhere with TTEC Remote CX.</p>
+        <a href={SALES_HREF} class={cn(buttonVariants({ variant: "teal", size: "pill-xl" }), "mt-2 whitespace-normal")}>Contact our sales team</a>
+      </div>
+      <div class="border-t border-navy-line">
+        <div class="wrap flex flex-wrap items-center justify-between gap-4 py-7">
+          <img src="/ttec-logo-white.svg" alt="TTEC" width="67" height="32" class="block h-8 w-auto" />
+          <a href="#top" class="py-3 text-[15px] text-white hover:text-teal">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

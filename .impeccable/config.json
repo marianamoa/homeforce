@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "src/pages/index.astro"
+        ],
+        "createdAt": "2026-12-21T23:40:36.832Z",
+        "reason": "Flagged phrase 'industry-leading brands' is verbatim from the approved Direction A comp (client copy); changing it needs client sign-off"
+      }
+    ]
+  }
+}
